@@ -30,8 +30,7 @@ public class TarefaController {
     }
 
 
-    @PostMapping
-    @GetMapping("/cadastrar")
+    @PostMapping("/cadastrar")
     public Tarefa cadastrar(@RequestBody Tarefa tarefa){
         if(tarefa.getTitulo()== null || tarefa.getTitulo().isBlank()) {
             throw new RuntimeException("Título obrigatório");
@@ -46,12 +45,12 @@ public class TarefaController {
         return repository.findAll();
     }
 
-    @GetMapping("buscarPorId/{id}")
+    @GetMapping("/buscarPorId/{id}")
     public Tarefa buscarPorId(@PathVariable Long id) {
         return buscarTarefa(id);
     }
     
-    @DeleteMapping("excluir/{id}")
+    @DeleteMapping("/excluir/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id){
         Tarefa tarefa = buscarTarefa(id);
         repository.delete(tarefa);
